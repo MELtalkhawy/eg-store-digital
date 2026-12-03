@@ -1004,6 +1004,9 @@
           }
         ];
 
+        }
+        ];
+
         let liveRate = null;
         for (const getter of sources) {
           try {
@@ -1144,7 +1147,8 @@
           liveTickerText.textContent = tickerMessages[tickerIdx];
         }
       }, 4500);
-// Invoice Image Generator + Web Share API (Mobile) + Auto-Download (Desktop)
+
+      // Invoice Image Generator + Web Share API (Mobile) + Auto-Download (Desktop)
       const calcWaBtn = document.getElementById('whatsappOrderBtn');
       if (calcWaBtn) {
         calcWaBtn.addEventListener('click', async function (e) {
@@ -1169,7 +1173,7 @@
             decodedText = urlObj.searchParams.get('text') || '';
           } catch (_) {}
 
-          const extractLine = (regex, fallback) => {
+          const extractLine = function (regex, fallback) {
             const m = decodedText.match(regex);
             return m && m[1] ? m[1].trim() : fallback;
           };
@@ -1182,8 +1186,8 @@
 
           const service = extractLine(/الخدمة:\s*([^\n]+)/, 'تحويل رقمي');
           const feeLine = extractLine(/العمولة[^:]*:\s*([^\n]+)/, '-');
-          const netUsd = extractLine(/الصافي بالدولار:\s*([^\n]+)/, `$${amountVal.toFixed(2)}`);
-          const totalEgp = extractLine(/الإجمالي[^:]*:\s*([^\n]+)/, `${(amountVal * rateVal).toFixed(2)} ج.م`);
+          const netUsd = extractLine(/الصافي بالدولار:\s*([^\n]+)/, '$' + amountVal.toFixed(2));
+          const totalEgp = extractLine(/الإجمالي[^:]*:\s*([^\n]+)/, (amountVal * rateVal).toFixed(2) + ' ج.م');
 
           const invoiceNo = 'EG-' + Math.floor(100000 + Math.random() * 900000);
           const dateStr = new Date().toLocaleString('ar-EG');
@@ -1212,7 +1216,7 @@
 
           ctx.fillStyle = '#E2E8F0';
           ctx.font = '19px "IBM Plex Sans Arabic", sans-serif';
-          ctx.fillText(`رقم الطلب: ${invoiceNo}   |   ${dateStr}`, 400, 180);
+          ctx.fillText('رقم الطلب: ' + invoiceNo + '   |   ' + dateStr, 400, 180);
 
           ctx.strokeStyle = 'rgba(255,255,255,0.12)';
           ctx.lineWidth = 2;
@@ -1225,24 +1229,24 @@
             ['اسم العميل:', customerName],
             ['رقم الهاتف:', customerPhone],
             ['الخدمة:', service],
-            ['المبلغ:', `USD ${amountVal.toFixed(2)}`],
+            ['المبلغ:', 'USD ' + amountVal.toFixed(2)],
             ['العمولة:', feeLine],
             ['الصافي بالدولار:', netUsd],
-            ['سعر الصرف:', `${rateVal.toFixed(2)} ج.م`],
+            ['سعر الصرف:', rateVal.toFixed(2) + ' ج.م'],
             ['وسيلة الاستلام:', methodText]
           ];
 
           let y = 270;
-          rows.forEach(([label, value]) => {
+          rows.forEach(function (pair) {
             ctx.textAlign = 'right';
             ctx.fillStyle = '#94A3B8';
             ctx.font = '22px "IBM Plex Sans Arabic", sans-serif';
-            ctx.fillText(label, 720, y);
+            ctx.fillText(pair[0], 720, y);
 
             ctx.textAlign = 'left';
             ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 22px "IBM Plex Sans Arabic", sans-serif';
-            ctx.fillText(value, 80, y);
+            ctx.fillText(pair[1], 80, y);
             y += 64;
           });
 
@@ -1258,7 +1262,41 @@
           ctx.font = 'bold 32px "IBM Plex Sans Arabic", sans-serif';
           ctx.fillText(totalEgp, 90, y + 70);
 
-          const blob =
+          const blob = await new Promise(function (resolve) {
+            canvas.toBlob(resolve, 'image/png');
+          });
+          const fileName = 'Invoice-' + invoiceNo + '.png';
+          const file = new File([blob], fileName, { type: 'image/png' });
+
+          // الهواتف (Android و iPhone): مشاركة صورة الفاتورة فقط
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file] });
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          // الكمبيوتر: تحميل الصورة تلقائياً + فتح واتساب بالاسم والرقم فقط
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.download = fileName;
+          link.href = url;
+          link.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
+          showToast('تم تحميل الفاتورة — جاري فتح واتساب...');
+          const shortMsg = 'مرحباً EG Store Digital\nالاسم: ' + customerName + '\nرقم الهاتف: ' + customerPhone + '\nرقم الطلب: ' + invoiceNo;
+          setTimeout(function () {
+            window.open('https://wa.me/201014693386?text=' + encodeURIComponent(shortMsg), '_blank');
+          }, 450);
+        });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
       recalculate();
       fetchLiveRate(false);
       setInterval(function () { fetchLiveRate(false); }, 30000);
