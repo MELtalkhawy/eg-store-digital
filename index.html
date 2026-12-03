@@ -28,3 +28,962 @@
             sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
+          colors: {
+            obsidian: '#06080D',
+            surface: '#0C1018',
+            surfaceLight: '#131926',
+            emeraldBrand: '#10B981',
+            goldBrand: '#F59E0B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #06080D;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+    }
+    body {
+      background-color: var(--bg-canvas);
+      color: #F8FAFC;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .fintech-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(19, 25, 38, 0.88) 0%, rgba(10, 14, 22, 0.94) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
+    }
+    .glass-card {
+      background: rgba(14, 19, 30, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 16px 36px -12px rgba(16, 185, 129, 0.14);
+    }
+    .emerald-glow { background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%); }
+    .gold-glow { background: radial-gradient(circle, rgba(245, 158, 11, 0.11) 0%, transparent 70%); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #06080D; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="fintech-grid antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-20 md:pb-0">
+
+  <!-- Ambient Glows -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="emerald-glow absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full"></div>
+    <div class="gold-glow absolute top-[35%] left-[-12%] h-[460px] w-[460px] rounded-full"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#06080D]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-slate-950 font-bold text-lg shadow-lg shadow-emerald-500/20">
+          EG
+        </div>
+        <div>
+          <span class="block text-base font-bold text-white">EG Store Digital</span>
+          <span class="block text-[11px] text-emerald-400/90 font-medium">منصة السحب والتحويل الرقمي</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#calculator" class="hover:text-emerald-400 transition-colors">الحاسبة الفورية</a>
+        <a href="#how-it-works" class="hover:text-emerald-400 transition-colors">آلية العمل</a>
+        <a href="#compare" class="hover:text-emerald-400 transition-colors">المقارنة</a>
+        <a href="#reviews" class="hover:text-emerald-400 transition-colors">آراء العملاء</a>
+        <a href="#faq" class="hover:text-emerald-400 transition-colors">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          الخدمة متاحة الآن
+        </span>
+        <a href="https://wa.me/201014693386" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20">
+          <i data-lucide="message-circle" class="h-4 w-4"></i>
+          <span>تواصل فوري</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- Hero + Calculator -->
+    <section class="mx-auto max-w-7xl px-4 pt-10 pb-14 sm:px-6 lg:px-8 lg:pt-14 lg:pb-20">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+
+        <!-- Right Column: Editorial Copy & Fintech Visual -->
+        <div class="lg:col-span-6 space-y-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-3.5 py-1.5 text-xs font-medium text-amber-300">
+            <i data-lucide="shield-check" class="h-4 w-4 text-amber-400"></i>
+            <span>تنفيذ موثّق • شفافية كاملة في العمولة وسعر الصرف</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold leading-[1.25] text-white">
+            اسحب وحوّل أرصدة
+            <span class="bg-gradient-to-l from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">
+              PayPal و USDT
+            </span>
+            في مصر بأعلى موثوقية
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed text-slate-300 max-w-xl">
+            استلم أرباحك بالدولار أو العملات الرقمية مباشرة على <strong class="text-white">إنستا باي</strong> أو <strong class="text-white">المحافظ الإلكترونية</strong> أو حسابك البنكي، بحاسبة فورية تعرض الصافي قبل أن تبدأ.
+          </p>
+
+          <!-- Key Metrics -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+              <div class="font-mono tabular-nums text-xl sm:text-2xl font-bold text-emerald-400">6%</div>
+              <div class="mt-1 text-xs text-slate-400">عمولة USDT فقط</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+              <div class="font-mono tabular-nums text-xl sm:text-2xl font-bold text-amber-300">15 د</div>
+              <div class="mt-1 text-xs text-slate-400">أسرع تنفيذ USDT</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+              <div class="font-mono tabular-nums text-xl sm:text-2xl font-bold text-white">10%</div>
+              <div class="mt-1 text-xs text-slate-400">عمولة PayPal ثابتة</div>
+            </div>
+          </div>
+
+          <!-- Fintech Promo Card -->
+          <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0F172A] via-[#0B1120] to-[#062019] p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-6">
+              <span class="rounded-lg border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-xs font-semibold text-amber-300">
+                EG-DESK v2.6
+              </span>
+              <div class="flex items-center gap-2 text-xs text-emerald-400 font-medium">
+                <i data-lucide="shield-check" class="h-4 w-4"></i>
+                <span>تحويلات مؤمّنة</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 mb-6">
+              <div class="text-xs text-slate-400">قنوات الاستلام والتحويل المدعومة</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-1 text-xs font-semibold text-white">InstaPay</span>
+                <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-1 text-xs font-semibold text-[#F3BA2F]">Binance UID</span>
+                <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-1 text-xs font-semibold text-sky-400">PayPal</span>
+                <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-1 text-xs font-semibold text-emerald-400">المحافظ الإلكترونية</span>
+              </div>
+            </div>
+
+            <!-- Live Ticker -->
+            <div class="flex items-center gap-2.5 rounded-xl border border-emerald-500/25 bg-black/40 px-3.5 py-2.5 text-xs text-slate-200">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="liveTickerText">تم تنفيذ سحب 320$ بايبال عبر إنستا باي بنجاح</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Column: Instant Calculator -->
+        <div id="calculator" class="lg:col-span-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-7">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-white">الحاسبة الفورية</h2>
+                <p class="text-xs text-slate-400 mt-0.5">احسب الصافي بالجنيه المصري قبل تأكيد الطلب</p>
+              </div>
+              <span class="rounded-xl bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-300">
+                تحديث مباشر
+              </span>
+            </div>
+
+            <!-- Service Tabs -->
+            <div class="grid grid-cols-2 gap-2 mb-5">
+              <button type="button" data-service="paypal_receive"
+                class="service-tab rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-3 py-2.5 text-xs sm:text-sm font-semibold text-emerald-300 transition-all">
+                استلام بايبال (10%)
+              </button>
+              <button type="button" data-service="paypal_send"
+                class="service-tab rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-white/20 transition-all">
+                تحويل لبايبال (10%)
+              </button>
+              <button type="button" data-service="usdt_receive"
+                class="service-tab rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-white/20 transition-all">
+                استلام USDT (6%)
+              </button>
+              <button type="button" data-service="usdt_send"
+                class="service-tab rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-white/20 transition-all">
+                شراء USDT (6%)
+              </button>
+            </div>
+
+            <!-- Amount Input -->
+            <div class="mb-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="amountInput" class="text-xs font-medium text-slate-300">المبلغ بالدولار (USD)</label>
+                <span class="text-[11px] text-slate-400">الحد الأدنى: $10</span>
+              </div>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="amountInput"
+                  value="100"
+                  min="1"
+                  step="any"
+                  dir="ltr"
+                  class="w-full rounded-xl border border-white/10 bg-[#0C1018] pl-14 pr-4 py-3 text-lg font-mono font-bold text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                />
+                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-mono text-sm font-bold text-emerald-400">USD</span>
+              </div>
+
+              <!-- Quick Amount Chips -->
+              <div class="flex flex-wrap gap-2 mt-2.5">
+                <button type="button" data-amount="50" class="quick-amt rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">$50</button>
+                <button type="button" data-amount="100" class="quick-amt rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">$100</button>
+                <button type="button" data-amount="250" class="quick-amt rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">$250</button>
+                <button type="button" data-amount="500" class="quick-amt rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">$500</button>
+                <button type="button" data-amount="1000" class="quick-amt rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">$1,000</button>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="mb-4">
+              <label for="methodSelect" class="block text-xs font-medium text-slate-300 mb-1.5">وسيلة الاستلام / الدفع المحلية</label>
+              <select id="methodSelect"
+                class="w-full rounded-xl border border-white/10 bg-[#0C1018] px-3.5 py-3 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                <option value="إنستا باي (InstaPay) — تحويل لحظي">إنستا باي (InstaPay) — تحويل لحظي</option>
+                <option value="المحافظ الإلكترونية (فودافون / أورانج / اتصالات كاش)">المحافظ الإلكترونية (فودافون / أورانج / اتصالات كاش)</option>
+                <option value="تحويل بنكي محلي (IBAN)">تحويل بنكي محلي (IBAN)</option>
+              </select>
+            </div>
+
+            <!-- Live Exchange Rate -->
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 mb-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-xs font-semibold text-white">سعر الصرف المباشر:</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input
+                    type="number"
+                    id="rateInput"
+                    value="53.26"
+                    step="0.01"
+                    dir="ltr"
+                    class="w-24 rounded-lg border border-white/10 bg-[#06080D] px-2.5 py-1 text-center font-mono text-sm font-bold text-amber-300 focus:border-emerald-500 focus:outline-none"
+                  />
+                  <span class="text-xs text-slate-400">ج.م</span>
+                  <button type="button" id="refreshRateBtn" title="تحديث السعر الآن"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-emerald-400 hover:bg-emerald-500/20 transition-colors">
+                    <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+                  </button>
+                </div>
+              </div>
+              <div id="rateStatusText" class="mt-1.5 text-[11px] text-slate-400">مباشر • تحديث تلقائي كل 30 ثانية</div>
+            </div>
+
+            <!-- Calculation Summary -->
+            <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] p-4 space-y-2.5 mb-4">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300">نسبة العمولة (<span id="feePercentDisplay">10%</span>):</span>
+                <span id="feeAmountDisplay" class="font-mono font-semibold text-rose-400" dir="ltr">-$10.00</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span id="netUsdLabel" class="text-slate-300">الصافي بعد العمولة:</span>
+                <span id="netUsdDisplay" class="font-mono font-semibold text-white" dir="ltr">$90.00</span>
+              </div>
+              <div class="border-t border-white/10 pt-2.5 flex items-end justify-between">
+                <div>
+                  <div id="totalEgpLabel" class="text-xs font-medium text-slate-300">المبلغ التقريبي الذي تستلمه:</div>
+                  <div id="execTimeDisplay" class="text-[11px] text-slate-400 mt-0.5">مدة التنفيذ: 24 – 48 ساعة</div>
+                </div>
+                <div class="text-left">
+                  <span id="totalEgpDisplay" class="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-emerald-400">4,793.40</span>
+                  <span class="text-xs font-semibold text-emerald-300 mr-1">ج.م</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Name & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div>
+                <label for="customerName" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  الاسم الكامل <span class="text-emerald-400">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="customerName"
+                  placeholder="اكتب اسمك هنا"
+                  class="w-full rounded-xl border border-white/10 bg-[#0C1018] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+                />
+              </div>
+              <div>
+                <label for="customerPhone" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  رقم الهاتف / واتساب <span class="text-emerald-400">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="customerPhone"
+                  dir="ltr"
+                  placeholder="01xxxxxxxxx"
+                  class="w-full rounded-xl border border-white/10 bg-[#0C1018] px-3.5 py-2.5 text-sm text-white text-right font-mono placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- Primary WhatsApp CTA -->
+            <a id="whatsappOrderBtn"
+               href="https://wa.me/201014693386"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-500 px-6 py-4 text-sm sm:text-base font-bold text-slate-950 hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/25">
+              <i data-lucide="send" class="h-5 w-5"></i>
+              <span>إرسال وتأكيد الطلب عبر واتساب</span>
+            </a>
+
+            <!-- Direct Payment Links (InstaPay + Binance UID) -->
+            <div class="mt-4 pt-4 border-t border-white/10">
+              <p class="text-[11px] text-slate-400 mb-2.5 text-center">روابط التحويل المباشر لحسابات EG Store Digital (انقر للفتح أو النسخ):</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- InstaPay -->
+                <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+                  <a href="https://ipn.eg/S/mohamedaelmonem/instapay/9YR3bM" target="_blank" rel="noopener noreferrer"
+                     class="flex items-center gap-2 text-xs font-semibold text-white hover:text-emerald-400 transition-colors">
+                    <i data-lucide="zap" class="h-4 w-4 text-purple-400"></i>
+                    <span>إنستا باي (InstaPay)</span>
+                  </a>
+                  <button type="button" class="copy-btn rounded-lg bg-white/10 px-2.5 py-1 text-[11px] text-slate-200 hover:bg-emerald-500 hover:text-slate-950 transition-colors"
+                    data-copy="https://ipn.eg/S/mohamedaelmonem/instapay/9YR3bM" data-copy-label="رابط إنستا باي">
+                    نسخ
+                  </button>
+                </div>
+
+                <!-- Binance UID -->
+                <div class="flex items-center justify-between rounded-xl border border-[#F3BA2F]/35 bg-[#F3BA2F]/10 px-3 py-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-md bg-[#F3BA2F] text-slate-950 font-bold text-[11px]">B</span>
+                    <div>
+                      <div class="text-[11px] font-bold text-[#F3BA2F]">Binance (UID)</div>
+                      <div class="font-mono text-xs font-semibold text-white" dir="ltr">35807836</div>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-btn rounded-lg bg-[#F3BA2F]/20 px-2.5 py-1 text-[11px] font-semibold text-[#F3BA2F] hover:bg-[#F3BA2F] hover:text-slate-950 transition-colors"
+                    data-copy="35807836" data-copy-label="Binance UID">
+                    نسخ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 border-t border-white/10">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">آلية العمل في 3 خطوات بسيطة</h2>
+        <p class="mt-2 text-sm text-slate-400">شفافية كاملة من لحظة الحساب حتى استلام أموالك</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 font-mono font-bold mb-4">01</div>
+          <h3 class="text-base font-bold text-white mb-2">احسب المبلغ واكتب بياناتك</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">اختر نوع الخدمة (PayPal أو USDT)، أدخل المبلغ ووسيلة الاستلام، ثم اكتب اسمك ورقم هاتفك.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300 font-mono font-bold mb-4">02</div>
+          <h3 class="text-base font-bold text-white mb-2">أرسل صورة الفاتورة عبر واتساب</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">عند الضغط على زر التأكيد تُنشأ فاتورة مصورة لطلبك لإرسالها مباشرة عبر واتساب لتأكيد التفاصيل.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 font-mono font-bold mb-4">03</div>
+          <h3 class="text-base font-bold text-white mb-2">استلم أموالك بأمان</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">بمجرد تأكيد التحويل يتم إرسال المبلغ فوراً إلى حسابك على إنستا باي أو المحفظة الإلكترونية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section id="compare" class="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 border-t border-white/10">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">مقارنة سريعة بين PayPal و USDT</h2>
+      </div>
+      <div class="glass-panel rounded-2xl overflow-hidden">
+        <table class="w-full text-right text-sm">
+          <thead class="bg-white/[0.04] text-slate-300">
+            <tr>
+              <th class="px-5 py-4 font-semibold">المعيار</th>
+              <th class="px-5 py-4 font-semibold text-sky-400">PayPal</th>
+              <th class="px-5 py-4 font-semibold text-emerald-400">USDT (Binance)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-slate-300">
+            <tr>
+              <td class="px-5 py-3.5 font-medium text-white">نسبة العمولة</td>
+              <td class="px-5 py-3.5 font-mono">10% ثابتة</td>
+              <td class="px-5 py-3.5 font-mono text-emerald-400 font-semibold">6% فقط</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-medium text-white">مدة التنفيذ (الاستلام)</td>
+              <td class="px-5 py-3.5">24 – 48 ساعة</td>
+              <td class="px-5 py-3.5 text-emerald-400">15 دقيقة – 24 ساعة</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-medium text-white">مدة التنفيذ (التحويل)</td>
+              <td class="px-5 py-3.5">30 دقيقة – 24 ساعة</td>
+              <td class="px-5 py-3.5 text-emerald-400">15 دقيقة – 24 ساعة</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-medium text-white">وسائل الاستلام</td>
+              <td class="px-5 py-3.5" colspan="2">إنستا باي (InstaPay) • المحافظ الإلكترونية • تحويل بنكي</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">آراء عملائنا</h2>
+          <p class="mt-1 text-sm text-slate-400">تجارب حقيقية لعملاء سحبوا وحوّلوا معنا في مصر</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">الكل</button>
+          <button type="button" data-filter="paypal" class="filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-semibold text-slate-300">PayPal</button>
+          <button type="button" data-filter="instapay" class="filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-semibold text-slate-300">InstaPay</button>
+          <button type="button" data-filter="usdt" class="filter-btn rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-semibold text-slate-300">USDT</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="review-card glass-card rounded-2xl p-5" data-topic="paypal">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-white text-sm">أحمد محمود</span>
+            <span class="text-xs text-amber-400">★★★★★</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">سحبت أرباح شغلي من بايبال واستلمت المبلغ بالمصري على إنستا باي بدون أي تعقيد، نفس الرقم اللي ظهر في الحاسبة بالظبط.</p>
+        </div>
+        <div class="review-card glass-card rounded-2xl p-5" data-topic="usdt">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-white text-sm">كريم طارق</span>
+            <span class="text-xs text-amber-400">★★★★★</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">حوّلت USDT عبر Binance UID ووصلني التحويل على المحفظة في أقل من ربع ساعة. تعامل محترم جداً وسريع.</p>
+        </div>
+        <div class="review-card glass-card rounded-2xl p-5" data-topic="instapay">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-white text-sm">مريم حسن</span>
+            <span class="text-xs text-amber-400">★★★★★</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">أفضل ميزة إنك بتعرف الصافي قبل ما تبدأ، والتحويل على إنستا باي وصلني لحظياً بعد التأكيد على الواتساب.</p>
+        </div>
+        <div class="review-card glass-card rounded-2xl p-5" data-topic="paypal">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-white text-sm">يوسف عادل</span>
+            <span class="text-xs text-amber-400">★★★★★</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">بقالي أكتر من مرة بحوّل رصيد بايبال معاهم، مصداقية عالية ورد سريع على الواتساب في أي وقت.</p>
+        </div>
+        <div class="review-card glass-card rounded-2xl p-5" data-topic="usdt">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-white text-sm">مصطفى سامي</span>
+            <span class="text-xs text-amber-400">★★★★★</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">عمولة 6% على الـ USDT ممتازة مقارنة بالسوق، والأمان في التعامل خلاني أعتمد عليهم بشكل دائم.</p>
+        </div>
+        <div class="review-card glass-card rounded-2xl p-5" data-topic="instapay">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-white text-sm">سارة إبراهيم</span>
+            <span class="text-xs text-amber-400">★★★★★</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">تجربة سلسة جداً، بعت الفاتورة على واتساب وتم تنفيذ الطلب واستلام الفلوس على إنستا باي بكل أمان.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 border-t border-white/10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white text-center mb-8">الأسئلة الشائعة</h2>
+      <div class="space-y-3">
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-toggle flex w-full items-center justify-between px-5 py-4 text-right text-sm font-semibold text-white">
+            <span>كم يستغرق تنفيذ طلب سحب PayPal أو USDT؟</span>
+            <i data-lucide="chevron-down" class="h-4 w-4 text-slate-400 transition-transform"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-sm text-slate-400 leading-relaxed">
+            تحويلات USDT يتم تنفيذها عادةً خلال 15 دقيقة وحتى 24 ساعة كحد أقصى، بينما سحب PayPal يستغرق من 24 إلى 48 ساعة حسب مراجعة المعاملة.
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-toggle flex w-full items-center justify-between px-5 py-4 text-right text-sm font-semibold text-white">
+            <span>هل توجد أي رسوم خفية غير الظاهرة في الحاسبة؟</span>
+            <i data-lucide="chevron-down" class="h-4 w-4 text-slate-400 transition-transform"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-sm text-slate-400 leading-relaxed">
+            لا توجد أي رسوم خفية؛ الحاسبة تعرض لك العمولة الثابتة والصافي التقريبي بالجنيه المصري بوضوح قبل إرسال الطلب.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#04060A] py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>© 2026 EG Store Digital — جميع الحقوق محفوظة.</div>
+      <div class="flex items-center gap-4">
+        <button type="button" class="policy-btn hover:text-emerald-400 transition-colors" data-modal="privacyModal">سياسة الخصوصية</button>
+        <button type="button" class="policy-btn hover:text-emerald-400 transition-colors" data-modal="refundModal">سياسة الاسترجاع</button>
+        <a href="mailto:egstoredigital@exdonuts.com" class="hover:text-emerald-400 transition-colors">egstoredigital@exdonuts.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/201014693386" target="_blank" rel="noopener noreferrer" aria-label="تواصل واتساب"
+     class="fixed bottom-5 left-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-emerald-500 p-3.5 text-slate-950 shadow-xl shadow-emerald-500/30 hover:bg-emerald-400 transition-transform hover:scale-105">
+    <i data-lucide="message-circle" class="h-6 w-6"></i>
+  </a>
+
+  <!-- Toast -->
+  <div id="toastEl" class="hidden fixed bottom-6 right-1/2 translate-x-1/2 z-50 rounded-xl border border-emerald-500/40 bg-[#0C1018] px-4 py-2.5 text-xs font-semibold text-emerald-300 shadow-2xl"></div>
+
+  <!-- Policy Modals -->
+  <div id="privacyModal" class="policy-modal hidden fixed inset-0 z-50 items-center justify-center bg-black/75 p-4">
+    <div class="glass-panel max-w-lg w-full rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-white">سياسة الخصوصية</h3>
+        <button type="button" class="close-modal text-slate-400 hover:text-white">✕</button>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed">نحترم خصوصية عملائنا؛ يتم استخدام الاسم ورقم الهاتف وبيانات التحويل فقط لغرض تنفيذ وتأكيد طلبك عبر واتساب ولا يتم مشاركتها مع أي طرف ثالث.</p>
+    </div>
+  </div>
+
+  <div id="refundModal" class="policy-modal hidden fixed inset-0 z-50 items-center justify-center bg-black/75 p-4">
+    <div class="glass-panel max-w-lg w-full rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-white">سياسة الاسترجاع</h3>
+        <button type="button" class="close-modal text-slate-400 hover:text-white">✕</button>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed">في حال تعذر تنفيذ الطلب لأي سبب قبل إتمام التحويل، يتم استرجاع المبلغ بالكامل لنفس وسيلة الدفع الأصلية خلال 24 ساعة.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SERVICES = {
+        paypal_receive: { name: 'استلام بايبال', feeRate: 0.10, isSend: false, execTime: '24 – 48 ساعة' },
+        paypal_send:    { name: 'تحويل إلى بايبال', feeRate: 0.10, isSend: true,  execTime: '30 دقيقة – 24 ساعة' },
+        usdt_receive:   { name: 'استلام USDT', feeRate: 0.06, isSend: false, execTime: '15 دقيقة – 24 ساعة' },
+        usdt_send:      { name: 'شراء USDT', feeRate: 0.06, isSend: true,  execTime: '15 دقيقة – 24 ساعة' }
+      };
+
+      let activeService = 'paypal_receive';
+      let userEditedRate = false;
+
+      const amountInput = document.getElementById('amountInput');
+      const methodSelect = document.getElementById('methodSelect');
+      const rateInput = document.getElementById('rateInput');
+      const rateStatusText = document.getElementById('rateStatusText');
+      const refreshRateBtn = document.getElementById('refreshRateBtn');
+
+      const feePercentDisplay = document.getElementById('feePercentDisplay');
+      const feeAmountDisplay = document.getElementById('feeAmountDisplay');
+      const netUsdLabel = document.getElementById('netUsdLabel');
+      const netUsdDisplay = document.getElementById('netUsdDisplay');
+      const totalEgpLabel = document.getElementById('totalEgpLabel');
+      const totalEgpDisplay = document.getElementById('totalEgpDisplay');
+      const execTimeDisplay = document.getElementById('execTimeDisplay');
+      const calcWaBtn = document.getElementById('whatsappOrderBtn');
+
+      function formatNum(num) {
+        return Number(num).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function recalculate() {
+        const cfg = SERVICES[activeService];
+        const rawAmount = parseFloat(amountInput.value);
+        const amount = isNaN(rawAmount) || rawAmount < 0 ? 0 : rawAmount;
+        const rawRate = parseFloat(rateInput.value);
+        const rate = isNaN(rawRate) || rawRate <= 0 ? 53.26 : rawRate;
+
+        const fee = amount * cfg.feeRate;
+        const netOrTotalUsd = cfg.isSend ? (amount + fee) : Math.max(0, amount - fee);
+        const totalEgp = netOrTotalUsd * rate;
+
+        feePercentDisplay.textContent = (cfg.feeRate * 100) + '%';
+        feeAmountDisplay.textContent = (cfg.isSend ? '+$' : '-$') + formatNum(fee);
+        netUsdLabel.textContent = cfg.isSend ? 'الإجمالي بالدولار شامل العمولة:' : 'الصافي بعد العمولة:';
+        netUsdDisplay.textContent = '$' + formatNum(netOrTotalUsd);
+        totalEgpLabel.textContent = cfg.isSend ? 'المبلغ التقريبي المطلوب بالمصري:' : 'المبلغ التقريبي الذي تستلمه:';
+        totalEgpDisplay.textContent = formatNum(totalEgp);
+        execTimeDisplay.textContent = 'مدة التنفيذ: ' + cfg.execTime;
+      }
+
+      // Service Tabs
+      document.querySelectorAll('.service-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeService = tab.getAttribute('data-service');
+          document.querySelectorAll('.service-tab').forEach(function (t) {
+            t.classList.remove('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-300');
+            t.classList.add('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+          });
+          tab.classList.remove('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+          tab.classList.add('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-300');
+          recalculate();
+        });
+      });
+
+      // Quick Amounts
+      document.querySelectorAll('.quick-amt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          amountInput.value = btn.getAttribute('data-amount');
+          recalculate();
+        });
+      });
+
+      amountInput.addEventListener('input', recalculate);
+      methodSelect.addEventListener('change', recalculate);
+      rateInput.addEventListener('input', function () {
+        userEditedRate = true;
+        recalculate();
+      });
+
+      // Multi-source Live USD/EGP Fetcher
+      async function fetchLiveRate(force) {
+        if (userEditedRate && !force) return;
+        const icon = refreshRateBtn.querySelector('svg, i');
+        if (icon) icon.classList.add('animate-spin');
+        rateStatusText.textContent = 'جاري جلب السعر المباشر...';
+
+        const ts = Date.now();
+        const timeStr = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+        const sources = [
+          async function () {
+            const r = await fetch('/api/nsave-rate?t=' + ts, { cache: 'no-store' });
+            if (!r.ok) throw new Error('api');
+            const d = await r.json();
+            if (d && typeof d.rate === 'number' && d.rate > 10) return d.rate;
+            throw new Error('invalid');
+          },
+          async function () {
+            const r = await fetch('https://open.er-api.com/v6/latest/USD?t=' + ts, { cache: 'no-store' });
+            if (!r.ok) throw new Error('erapi');
+            const d = await r.json();
+            const val = parseFloat(d && d.rates && d.rates.EGP);
+            if (!isNaN(val) && val > 10) return val;
+            throw new Error('invalid');
+          },
+          async function () {
+            const r = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json?t=' + ts, { cache: 'no-store' });
+            if (!r.ok) throw new Error('jsdelivr');
+            const d = await r.json();
+            const val = parseFloat(d && d.usd && d.usd.egp);
+            if (!isNaN(val) && val > 10) return val;
+            throw new Error('invalid');
+          }
+        ];
+
+        let liveRate = null;
+        for (const getter of sources) {
+          try {
+            liveRate = await getter();
+            if (liveRate) break;
+          } catch (_) {}
+        }
+
+        if (icon) icon.classList.remove('animate-spin');
+
+        if (liveRate) {
+          const adjustedRate = Math.max(1, liveRate - 0.55);
+          rateInput.value = adjustedRate.toFixed(2);
+          rateStatusText.textContent = 'مباشر • آخر تحديث: ' + timeStr + ' (تحديث كل 30 ثانية)';
+          recalculate();
+        } else {
+          rateStatusText.textContent = 'يتم استخدام آخر سعر مسجل — يمكنك التعديل يدوياً';
+        }
+      }
+
+      refreshRateBtn.addEventListener('click', function () {
+        userEditedRate = false;
+        fetchLiveRate(true);
+      });
+
+      // Toast
+      const toastEl = document.getElementById('toastEl');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 2400);
+      }
+
+      // Copy Buttons
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const text = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-copy-label') || 'الرابط';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast('تم نسخ ' + label + ': ' + text);
+            }).catch(function () {
+              fallbackCopy(text, label);
+            });
+          } else {
+            fallbackCopy(text, label);
+          }
+        });
+      });
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ ' + (label || 'الرابط') + ': ' + text);
+        } catch (_) {
+          showToast('تعذر النسخ التلقائي');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Reviews Filter
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(function (b) {
+            b.classList.remove('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-300');
+            b.classList.add('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+          });
+          btn.classList.remove('border-white/10', 'bg-white/[0.03]', 'text-slate-300');
+          btn.classList.add('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-300');
+
+          document.querySelectorAll('.review-card').forEach(function (card) {
+            const topic = card.getAttribute('data-topic');
+            card.classList.toggle('hidden', filter !== 'all' && topic !== filter);
+          });
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector('svg, i');
+          const isOpen = !body.classList.contains('hidden');
+          body.classList.toggle('hidden', isOpen);
+          if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      });
+
+      // Policy Modals
+      document.querySelectorAll('.policy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const modal = document.getElementById(btn.getAttribute('data-modal'));
+          if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+        });
+      });
+
+      document.querySelectorAll('.policy-modal').forEach(function (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal || e.target.closest('.close-modal')) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        });
+      });
+
+      // Live Ticker
+      const tickerMessages = [
+        'تم تنفيذ سحب 320$ بايبال عبر إنستا باي بنجاح',
+        'تم تحويل 500 USDT إلى المحافظ الإلكترونية خلال 18 دقيقة',
+        'تم تحويل 150 USDT عبر Binance UID بنجاح',
+        'تم استلام 240 USDT عبر إنستا باي بنجاح'
+      ];
+      let tickerIdx = 0;
+      const liveTickerText = document.getElementById('liveTickerText');
+      setInterval(function () {
+        tickerIdx = (tickerIdx + 1) % tickerMessages.length;
+        if (liveTickerText) liveTickerText.textContent = tickerMessages[tickerIdx];
+      }, 4500);
+
+      // Invoice PNG Generator + Web Share API (Mobile) + Auto-Download (Desktop)
+      if (calcWaBtn) {
+        calcWaBtn.addEventListener('click', async function (e) {
+          e.preventDefault();
+
+          const nameEl = document.getElementById('customerName');
+          const phoneEl = document.getElementById('customerPhone');
+          const customerName = nameEl ? nameEl.value.trim() : '';
+          const customerPhone = phoneEl ? phoneEl.value.trim() : '';
+
+          if (!customerName || !customerPhone) {
+            showToast('يرجى إدخال الاسم ورقم الهاتف أولاً');
+            if (!customerName && nameEl) nameEl.focus();
+            else if (phoneEl) phoneEl.focus();
+            return;
+          }
+
+          const cfg = SERVICES[activeService];
+          const amountVal = parseFloat(amountInput.value) || 0;
+          const rateVal = parseFloat(rateInput.value) || 53.26;
+          const feeVal = amountVal * cfg.feeRate;
+          const netUsdVal = cfg.isSend ? (amountVal + feeVal) : Math.max(0, amountVal - feeVal);
+          const totalEgpVal = netUsdVal * rateVal;
+          const methodText = methodSelect.value;
+
+          const invoiceNo = 'EG-' + Math.floor(100000 + Math.random() * 900000);
+          const dateStr = new Date().toLocaleString('ar-EG');
+
+          const canvas = document.createElement('canvas');
+          canvas.width = 800;
+          canvas.height = 1040;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#06080D';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.strokeStyle = '#10B981';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#10B981';
+          ctx.font = 'bold 38px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText('EG Store Digital', 400, 95);
+
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '22px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText('فاتورة طلب تحويل رقمي', 400, 136);
+
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = '19px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText('رقم الطلب: ' + invoiceNo + '   |   ' + dateStr, 400, 180);
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(60, 210);
+          ctx.lineTo(740, 210);
+          ctx.stroke();
+
+          const rows = [
+            ['اسم العميل:', customerName],
+            ['رقم الهاتف:', customerPhone],
+            ['الخدمة:', cfg.name],
+            ['المبلغ:', 'USD ' + formatNum(amountVal)],
+            ['العمولة (' + (cfg.feeRate * 100) + '%):', 'USD ' + formatNum(feeVal)],
+            ['الصافي بالدولار:', 'USD ' + formatNum(netUsdVal)],
+            ['سعر الصرف:', rateVal.toFixed(2) + ' ج.م'],
+            ['وسيلة الاستلام:', methodText]
+          ];
+
+          let y = 270;
+          rows.forEach(function (pair) {
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '22px "IBM Plex Sans Arabic", sans-serif';
+            ctx.fillText(pair[0], 720, y);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 22px "IBM Plex Sans Arabic", sans-serif';
+            ctx.fillText(pair[1], 80, y);
+            y += 64;
+          });
+
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+          ctx.fillRect(60, y + 12, 680, 96);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#10B981';
+          ctx.font = 'bold 24px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText('الإجمالي التقريبي بالمصري:', 710, y + 68);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 32px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText(formatNum(totalEgpVal) + ' ج.م', 90, y + 70);
+
+          const blob = await new Promise(function (resolve) {
+            canvas.toBlob(resolve, 'image/png');
+          });
+          const fileName = 'Invoice-' + invoiceNo + '.png';
+          const file = new File([blob], fileName, { type: 'image/png' });
+
+          const shortMsg =
+            'طلب عميل جديد — EG Store Digital\n' +
+            '• الاسم: ' + customerName + '\n' +
+            '• رقم الهاتف: ' + customerPhone + '\n' +
+            '• رقم الفاتورة: ' + invoiceNo + '\n' +
+            '(مرفق صورة الفاتورة)';
+
+          // الهواتف (Android و iPhone): مشاركة صورة الفاتورة مع نص "طلب عميل جديد"
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                title: 'طلب عميل جديد - ' + invoiceNo,
+                text: shortMsg,
+                files: [file]
+              });
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          // الكمبيوتر: تحميل الصورة تلقائياً + فتح واتساب بنص "طلب عميل جديد"
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.download = fileName;
+          link.href = url;
+          link.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
+          showToast('تم تحميل الفاتورة — جاري فتح واتساب...');
+          setTimeout(function () {
+            window.open('https://wa.me/201014693386?text=' + encodeURIComponent(shortMsg), '_blank');
+          }, 450);
+        });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      recalculate();
+      fetchLiveRate(false);
+      setInterval(function () { fetchLiveRate(false); }, 30000);
+    })();
+  </script>
+</body>
+</html>
