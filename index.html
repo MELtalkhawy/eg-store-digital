@@ -341,7 +341,35 @@
                 </div>
               </div>
             </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+          <div>
+            <label for="customerName" class="block text-xs font-medium text-slate-300 mb-1.5">
+              الاسم الكامل <span class="text-emerald-400">*</span>
+            </label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="اكتب اسمك هنا"
+              class="w-full rounded-xl border border-white/10 bg-[#0C1018] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+            />
+          </div>
+          <div>
+            <label for="customerPhone" class="block text-xs font-medium text-slate-300 mb-1.5">
+              رقم الهاتف / واتساب <span class="text-emerald-400">*</span>
+            </label>
+            <input
+              type="tel"
+              id="customerPhone"
+              dir="ltr"
+              placeholder="01xxxxxxxxx"
+              class="w-full rounded-xl border border-white/10 bg-[#0C1018] px-3.5 py-2.5 text-sm text-white text-right font-mono placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+            />
+          </div>
+        </div>
+        <!-- 👆 نهاية الكود 👆 -->
 
+        <!-- Primary WhatsApp CTA -->
+        <a id="whatsappOrderBtn"
             <!-- Primary WhatsApp CTA -->
             <a id="whatsappOrderBtn"
                href="https://wa.me/201014693386"
@@ -1116,7 +1144,121 @@
           liveTickerText.textContent = tickerMessages[tickerIdx];
         }
       }, 4500);
+// Invoice Image Generator + Web Share API (Mobile) + Auto-Download (Desktop)
+      const calcWaBtn = document.getElementById('whatsappOrderBtn');
+      if (calcWaBtn) {
+        calcWaBtn.addEventListener('click', async function (e) {
+          e.preventDefault();
 
+          const nameEl = document.getElementById('customerName');
+          const phoneEl = document.getElementById('customerPhone');
+          const customerName = nameEl ? nameEl.value.trim() : '';
+          const customerPhone = phoneEl ? phoneEl.value.trim() : '';
+
+          if (!customerName || !customerPhone) {
+            showToast('يرجى إدخال الاسم ورقم الهاتف أولاً');
+            if (!customerName && nameEl) nameEl.focus();
+            else if (phoneEl) phoneEl.focus();
+            return;
+          }
+
+          const rawHref = calcWaBtn.getAttribute('href') || '';
+          let decodedText = '';
+          try {
+            const urlObj = new URL(rawHref);
+            decodedText = urlObj.searchParams.get('text') || '';
+          } catch (_) {}
+
+          const extractLine = (regex, fallback) => {
+            const m = decodedText.match(regex);
+            return m && m[1] ? m[1].trim() : fallback;
+          };
+
+          const amountVal = parseFloat(amountInput.value) || 0;
+          const rateVal = parseFloat(rateInput.value) || 0;
+          const methodText = methodSelect.options[methodSelect.selectedIndex]
+            ? methodSelect.options[methodSelect.selectedIndex].text
+            : '';
+
+          const service = extractLine(/الخدمة:\s*([^\n]+)/, 'تحويل رقمي');
+          const feeLine = extractLine(/العمولة[^:]*:\s*([^\n]+)/, '-');
+          const netUsd = extractLine(/الصافي بالدولار:\s*([^\n]+)/, `$${amountVal.toFixed(2)}`);
+          const totalEgp = extractLine(/الإجمالي[^:]*:\s*([^\n]+)/, `${(amountVal * rateVal).toFixed(2)} ج.م`);
+
+          const invoiceNo = 'EG-' + Math.floor(100000 + Math.random() * 900000);
+          const dateStr = new Date().toLocaleString('ar-EG');
+
+          const canvas = document.createElement('canvas');
+          canvas.width = 800;
+          canvas.height = 1040;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#06080D';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.strokeStyle = '#10B981';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#10B981';
+          ctx.font = 'bold 38px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText('EG Store Digital', 400, 95);
+
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '22px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText('فاتورة طلب تحويل رقمي', 400, 136);
+
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = '19px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText(`رقم الطلب: ${invoiceNo}   |   ${dateStr}`, 400, 180);
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(60, 210);
+          ctx.lineTo(740, 210);
+          ctx.stroke();
+
+          const rows = [
+            ['اسم العميل:', customerName],
+            ['رقم الهاتف:', customerPhone],
+            ['الخدمة:', service],
+            ['المبلغ:', `USD ${amountVal.toFixed(2)}`],
+            ['العمولة:', feeLine],
+            ['الصافي بالدولار:', netUsd],
+            ['سعر الصرف:', `${rateVal.toFixed(2)} ج.م`],
+            ['وسيلة الاستلام:', methodText]
+          ];
+
+          let y = 270;
+          rows.forEach(([label, value]) => {
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '22px "IBM Plex Sans Arabic", sans-serif';
+            ctx.fillText(label, 720, y);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 22px "IBM Plex Sans Arabic", sans-serif';
+            ctx.fillText(value, 80, y);
+            y += 64;
+          });
+
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+          ctx.fillRect(60, y + 12, 680, 96);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#10B981';
+          ctx.font = 'bold 24px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText('الإجمالي التقريبي بالمصري:', 710, y + 68);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 32px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText(totalEgp, 90, y + 70);
+
+          const blob =
       recalculate();
       fetchLiveRate(false);
       setInterval(function () { fetchLiveRate(false); }, 30000);
