@@ -337,12 +337,22 @@
               </div>
             </div>
 
-            <!-- Primary WhatsApp Button -->
-            <button type="button" id="whatsappOrderBtn"
-              class="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-500 px-6 py-4 text-sm sm:text-base font-bold text-slate-950 hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/25 cursor-pointer">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-              <span>إرسال وتأكيد الطلب عبر واتساب</span>
-            </button>
+            <!-- Separate Save Invoice Button + Hint + WhatsApp Button -->
+            <div class="space-y-2.5">
+              <button type="button" id="saveInvoiceBtn"
+                class="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-400/40 bg-emerald-500/15 px-6 py-3.5 text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 transition-all cursor-pointer">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>حفظ الفاتورة</span>
+              </button>
+
+              <p class="text-[11px] text-slate-400 text-center">أضغط على زر الواتس لأرسال الفاتورة المحفوظة سابقاً</p>
+
+              <button type="button" id="whatsappOrderBtn"
+                class="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-500 px-6 py-4 text-sm sm:text-base font-bold text-slate-950 hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/25 cursor-pointer">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span>إرسال وتأكيد الطلب عبر واتساب</span>
+              </button>
+            </div>
 
             <!-- Direct Payment Links -->
             <div class="mt-4 pt-4 border-t border-white/10">
@@ -410,8 +420,8 @@
         </div>
         <div class="glass-card rounded-2xl p-6">
           <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300 font-mono font-bold mb-4">02</div>
-          <h3 class="text-base font-bold text-white mb-2">تأكيد الطلب وصورة الفاتورة</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">يتم حفظ صورة الفاتورة تلقائياً ثم فتح محادثة واتساب مباشرة برسالة الطلب الجاهزة.</p>
+          <h3 class="text-base font-bold text-white mb-2">احفظ الفاتورة ثم افتح واتساب</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">اضغط «حفظ الفاتورة» لتنزيل صورة الفاتورة على جهازك، ثم اضغط زر واتساب لفتح المحادثة وإرفاق الفاتورة المحفوظة.</p>
         </div>
         <div class="glass-card rounded-2xl p-6">
           <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 font-mono font-bold mb-4">03</div>
@@ -600,6 +610,7 @@
 
       let activeService = 'paypal_receive';
       let userEditedRate = false;
+      let lastInvoiceNo = null;
 
       const amountInput = document.getElementById('amountInput');
       const methodSelect = document.getElementById('methodSelect');
@@ -615,6 +626,7 @@
       const totalEgpLabel = document.getElementById('totalEgpLabel');
       const totalEgpDisplay = document.getElementById('totalEgpDisplay');
       const execTimeDisplay = document.getElementById('execTimeDisplay');
+      const saveInvoiceBtn = document.getElementById('saveInvoiceBtn');
       const calcWaBtn = document.getElementById('whatsappOrderBtn');
 
       function formatNum(num) {
@@ -830,130 +842,144 @@
         if (liveTickerText) liveTickerText.textContent = tickerMessages[tickerIdx];
       }, 4500);
 
-      if (calcWaBtn) {
-        calcWaBtn.addEventListener('click', async function (e) {
-          e.preventDefault();
+      function validateCustomerInputs() {
+        const nameEl = document.getElementById('customerName');
+        const phoneEl = document.getElementById('customerPhone');
+        const customerName = nameEl ? nameEl.value.trim() : '';
+        const customerPhone = phoneEl ? phoneEl.value.trim() : '';
 
-          const nameEl = document.getElementById('customerName');
-          const phoneEl = document.getElementById('customerPhone');
-          const customerName = nameEl ? nameEl.value.trim() : '';
-          const customerPhone = phoneEl ? phoneEl.value.trim() : '';
+        if (!customerName || !customerPhone) {
+          showToast('يرجى إدخال الاسم ورقم الهاتف أولاً');
+          if (!customerName && nameEl) nameEl.focus();
+          else if (phoneEl) phoneEl.focus();
+          return null;
+        }
+        return { customerName: customerName, customerPhone: customerPhone };
+      }
 
-          if (!customerName || !customerPhone) {
-            showToast('يرجى إدخال الاسم ورقم الهاتف أولاً');
-            if (!customerName && nameEl) nameEl.focus();
-            else if (phoneEl) phoneEl.focus();
-            return;
-          }
+      async function generateAndDownloadInvoice(customerName, customerPhone) {
+        const cfg = SERVICES[activeService];
+        const amountVal = parseFloat(amountInput.value) || 0;
+        const rateVal = parseFloat(rateInput.value) || 53.26;
+        const feeVal = amountVal * cfg.feeRate;
+        const netUsdVal = cfg.isSend ? (amountVal + feeVal) : Math.max(0, amountVal - feeVal);
+        const totalEgpVal = netUsdVal * rateVal;
+        const methodText = methodSelect.value;
 
-          const cfg = SERVICES[activeService];
-          const amountVal = parseFloat(amountInput.value) || 0;
-          const rateVal = parseFloat(rateInput.value) || 53.26;
-          const feeVal = amountVal * cfg.feeRate;
-          const netUsdVal = cfg.isSend ? (amountVal + feeVal) : Math.max(0, amountVal - feeVal);
-          const totalEgpVal = netUsdVal * rateVal;
-          const methodText = methodSelect.value;
+        const invoiceNo = 'EG-' + Math.floor(100000 + Math.random() * 900000);
+        const dateStr = new Date().toLocaleString('ar-EG');
 
-          const invoiceNo = 'EG-' + Math.floor(100000 + Math.random() * 900000);
-          const dateStr = new Date().toLocaleString('ar-EG');
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 1040;
+        const ctx = canvas.getContext('2d');
 
-          const canvas = document.createElement('canvas');
-          canvas.width = 800;
-          canvas.height = 1040;
-          const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#06080D';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          ctx.fillStyle = '#06080D';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
 
-          ctx.strokeStyle = '#10B981';
-          ctx.lineWidth = 4;
-          ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#10B981';
+        ctx.font = 'bold 38px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText('EG Store Digital', 400, 95);
 
-          ctx.direction = 'rtl';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#10B981';
-          ctx.font = 'bold 38px "IBM Plex Sans Arabic", sans-serif';
-          ctx.fillText('EG Store Digital', 400, 95);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '22px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText('فاتورة طلب تحويل رقمي', 400, 136);
 
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '19px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText('رقم الطلب: ' + invoiceNo + '   |   ' + dateStr, 400, 180);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(60, 210);
+        ctx.lineTo(740, 210);
+        ctx.stroke();
+
+        const rows = [
+          ['اسم العميل:', customerName],
+          ['رقم الهاتف:', customerPhone],
+          ['الخدمة:', cfg.name],
+          ['المبلغ:', 'USD ' + formatNum(amountVal)],
+          ['العمولة (' + (cfg.feeRate * 100) + '%):', 'USD ' + formatNum(feeVal)],
+          ['الصافي بالدولار:', 'USD ' + formatNum(netUsdVal)],
+          ['سعر الصرف:', rateVal.toFixed(2) + ' ج.م'],
+          ['وسيلة الاستلام:', methodText]
+        ];
+
+        let y = 270;
+        rows.forEach(function (pair) {
+          ctx.textAlign = 'right';
           ctx.fillStyle = '#94A3B8';
           ctx.font = '22px "IBM Plex Sans Arabic", sans-serif';
-          ctx.fillText('فاتورة طلب تحويل رقمي', 400, 136);
-
-          ctx.fillStyle = '#E2E8F0';
-          ctx.font = '19px "IBM Plex Sans Arabic", sans-serif';
-          ctx.fillText('رقم الطلب: ' + invoiceNo + '   |   ' + dateStr, 400, 180);
-
-          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(60, 210);
-          ctx.lineTo(740, 210);
-          ctx.stroke();
-
-          const rows = [
-            ['اسم العميل:', customerName],
-            ['رقم الهاتف:', customerPhone],
-            ['الخدمة:', cfg.name],
-            ['المبلغ:', 'USD ' + formatNum(amountVal)],
-            ['العمولة (' + (cfg.feeRate * 100) + '%):', 'USD ' + formatNum(feeVal)],
-            ['الصافي بالدولار:', 'USD ' + formatNum(netUsdVal)],
-            ['سعر الصرف:', rateVal.toFixed(2) + ' ج.م'],
-            ['وسيلة الاستلام:', methodText]
-          ];
-
-          let y = 270;
-          rows.forEach(function (pair) {
-            ctx.textAlign = 'right';
-            ctx.fillStyle = '#94A3B8';
-            ctx.font = '22px "IBM Plex Sans Arabic", sans-serif';
-            ctx.fillText(pair[0], 720, y);
-
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 22px "IBM Plex Sans Arabic", sans-serif';
-            ctx.fillText(pair[1], 80, y);
-            y += 64;
-          });
-
-          ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
-          ctx.fillRect(60, y + 12, 680, 96);
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#10B981';
-          ctx.font = 'bold 24px "IBM Plex Sans Arabic", sans-serif';
-          ctx.fillText('الإجمالي التقريبي بالمصري:', 710, y + 68);
+          ctx.fillText(pair[0], 720, y);
 
           ctx.textAlign = 'left';
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = 'bold 32px "IBM Plex Sans Arabic", sans-serif';
-          ctx.fillText(formatNum(totalEgpVal) + ' ج.م', 90, y + 70);
+          ctx.font = 'bold 22px "IBM Plex Sans Arabic", sans-serif';
+          ctx.fillText(pair[1], 80, y);
+          y += 64;
+        });
 
-          const blob = await new Promise(function (resolve) {
-            canvas.toBlob(resolve, 'image/png');
-          });
-          const fileName = 'Invoice-' + invoiceNo + '.png';
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+        ctx.fillRect(60, y + 12, 680, 96);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#10B981';
+        ctx.font = 'bold 24px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText('الإجمالي التقريبي بالمصري:', 710, y + 68);
 
-          const shortMsg =
-            'طلب عميل جديد — EG Store Digital\n' +
-            '• الاسم: ' + customerName + '\n' +
-            '• رقم الهاتف: ' + customerPhone + '\n' +
-            '• رقم الفاتورة: ' + invoiceNo;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 32px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText(formatNum(totalEgpVal) + ' ج.م', 90, y + 70);
 
-          const waUrl = 'https://wa.me/201014693386?text=' + encodeURIComponent(shortMsg);
+        const blob = await new Promise(function (resolve) {
+          canvas.toBlob(resolve, 'image/png');
+        });
+        const fileName = 'Invoice-' + invoiceNo + '.png';
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
 
-          // تحميل الفاتورة تلقائياً ثم فتح محادثة واتساب مباشرة دون نافذة مشاركة
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.download = fileName;
-          link.href = url;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        lastInvoiceNo = invoiceNo;
+        showToast('تم حفظ الفاتورة (' + invoiceNo + ') بنجاح');
+      }
 
-          showToast('تم حفظ الفاتورة — جاري فتح محادثة واتساب...');
-          setTimeout(function () {
-            window.location.assign(waUrl);
-          }, 500);
+      if (saveInvoiceBtn) {
+        saveInvoiceBtn.addEventListener('click', async function () {
+          const info = validateCustomerInputs();
+          if (!info) return;
+          await generateAndDownloadInvoice(info.customerName, info.customerPhone);
+        });
+      }
+
+      if (calcWaBtn) {
+        calcWaBtn.addEventListener('click', function () {
+          const info = validateCustomerInputs();
+          if (!info) return;
+
+          const lines = [
+            'طلب عميل جديد — EG Store Digital',
+            '• الاسم: ' + info.customerName,
+            '• رقم الهاتف: ' + info.customerPhone
+          ];
+          if (lastInvoiceNo) {
+            lines.push('• رقم الفاتورة المحفوظة: ' + lastInvoiceNo);
+          }
+
+          const waUrl = 'https://wa.me/201014693386?text=' + encodeURIComponent(lines.join('\n'));
+          window.location.assign(waUrl);
         });
       }
 
