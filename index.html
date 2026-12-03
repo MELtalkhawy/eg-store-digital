@@ -966,20 +966,12 @@
           const fileName = 'Invoice-' + invoiceNo + '.png';
           const file = new File([blob], fileName, { type: 'image/png' });
 
-          const blob = await new Promise(function (resolve) {
-            canvas.toBlob(resolve, 'image/png');
-          });
-          const fileName = 'Invoice-' + invoiceNo + '.png';
-          const file = new File([blob], fileName, { type: 'image/png' });
-
           const shortMsg =
             'طلب عميل جديد — EG Store Digital\n' +
             '• الاسم: ' + customerName + '\n' +
             '• رقم الهاتف: ' + customerPhone + '\n' +
             '• رقم الفاتورة: ' + invoiceNo + '\n' +
             '(مرفق صورة الفاتورة)';
-
-          const waUrl = 'https://wa.me/201014693386?text=' + encodeURIComponent(shortMsg);
 
           // الهواتف (Android و iPhone): مشاركة صورة الفاتورة مع نص "طلب عميل جديد"
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -995,20 +987,18 @@
             }
           }
 
-          // تحميل الصورة تلقائياً ثم فتح واتساب مباشرة
+          // الكمبيوتر: تحميل الصورة تلقائياً + فتح واتساب بنص "طلب عميل جديد"
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
           link.download = fileName;
           link.href = url;
-          document.body.appendChild(link);
           link.click();
-          document.body.removeChild(link);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 
           showToast('تم تحميل الفاتورة — جاري فتح واتساب...');
           setTimeout(function () {
-            window.location.href = waUrl;
-          }, 600);
+            window.open('https://wa.me/201014693386?text=' + encodeURIComponent(shortMsg), '_blank');
+          }, 450);
         });
       }
 
