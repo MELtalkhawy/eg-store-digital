@@ -411,7 +411,7 @@
         <div class="glass-card rounded-2xl p-6">
           <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300 font-mono font-bold mb-4">02</div>
           <h3 class="text-base font-bold text-white mb-2">تأكيد الطلب وصورة الفاتورة</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">يتم تجهيز صورة الفاتورة للمشاركة على الهاتف أو تحميلها تلقائياً على الكمبيوتر مع فتح واتساب.</p>
+          <p class="text-sm text-slate-400 leading-relaxed">يتم حفظ صورة الفاتورة تلقائياً ثم فتح محادثة واتساب مباشرة برسالة الطلب الجاهزة.</p>
         </div>
         <div class="glass-card rounded-2xl p-6">
           <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400 font-mono font-bold mb-4">03</div>
@@ -931,7 +931,6 @@
             canvas.toBlob(resolve, 'image/png');
           });
           const fileName = 'Invoice-' + invoiceNo + '.png';
-          const file = new File([blob], fileName, { type: 'image/png' });
 
           const shortMsg =
             'طلب عميل جديد — EG Store Digital\n' +
@@ -941,19 +940,7 @@
 
           const waUrl = 'https://wa.me/201014693386?text=' + encodeURIComponent(shortMsg);
 
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try {
-              await navigator.share({
-                title: 'طلب عميل جديد - ' + invoiceNo,
-                text: shortMsg,
-                files: [file]
-              });
-              return;
-            } catch (err) {
-              if (err && err.name === 'AbortError') return;
-            }
-          }
-
+          // تحميل الفاتورة تلقائياً ثم فتح محادثة واتساب مباشرة دون نافذة مشاركة
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
           link.download = fileName;
@@ -963,10 +950,10 @@
           document.body.removeChild(link);
           setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
 
-          showToast('تم حفظ الفاتورة — جاري فتح واتساب...');
+          showToast('تم حفظ الفاتورة — جاري فتح محادثة واتساب...');
           setTimeout(function () {
             window.location.assign(waUrl);
-          }, 700);
+          }, 500);
         });
       }
 
