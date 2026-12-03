@@ -987,7 +987,8 @@
         if (icon) icon.classList.remove('animate-spin');
 
         if (liveRate) {
-          rateInput.value = liveRate.toFixed(2);
+          const adjustedRate = Math.max(1, liveRate - 0.55);
+          rateInput.value = adjustedRate.toFixed(2);
           rateStatusText.textContent = 'مباشر • آخر تحديث: ' + timeStr + ' (تحديث كل 30 ثانية)';
           recalculate();
         } else {
