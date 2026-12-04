@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="googlefb0ef4a5a835f618.html" />
   <title>EG Store Digital | استقبال وتحويل PayPal و USDT بأفضل سعر صرف</title>
   <meta name="description" content="اسحب وحوّل أرصدة PayPal و USDT في مصر عبر إنستا باي والمحافظ الإلكترونية وBinance بحاسبة فورية مربوطة بسعر الصرف." />
   <meta property="og:type" content="website" />
@@ -286,7 +287,7 @@
                   </button>
                 </div>
               </div>
-              <div id="rateStatusText" class="mt-1.5 text-[11px] text-slate-400">مباشر • تحديث تلقائي كل 30 ثانية</div>
+              <div id="rateStatusText" class="mt-1.5 text-[11px] text-slate-400">مباشر • تحديث تلقائي كل 15 ثانية</div>
             </div>
 
             <!-- Calculation Summary -->
@@ -730,7 +731,7 @@
         if (liveRate) {
           const adjustedRate = Math.max(1, liveRate - 0.55);
           rateInput.value = adjustedRate.toFixed(2);
-          rateStatusText.textContent = 'مباشر • آخر تحديث: ' + timeStr + ' (تحديث كل 30 ثانية)';
+          rateStatusText.textContent = 'مباشر • آخر تحديث: ' + timeStr + ' (تحديث كل 15 ثانية)';
           recalculate();
         } else {
           rateStatusText.textContent = 'يتم استخدام آخر سعر مسجل — يمكنك التعديل يدوياً';
@@ -985,7 +986,7 @@
 
       recalculate();
       fetchLiveRate(false);
-      setInterval(function () { fetchLiveRate(false); }, 30000);
+      setInterval(function () { fetchLiveRate(false); }, 15000);
     })();
   </script>
 </body>
